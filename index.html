@@ -195,16 +195,40 @@ h2.pulse{animation:tpulse 1.3s ease-out}
 .maddy b{color:#fff}.maddy em{font-style:normal;font:800 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#05264f;background:var(--gold);padding:4px 10px;border-radius:99px;white-space:nowrap}
 
 /* scene 7 connect */
-.lbcta{margin:0 0 18px}
-.lbbtn{position:relative;display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;padding:14px 26px;border-radius:99px;border:1.5px solid rgba(255,209,102,.7);background:rgba(3,22,52,.72);backdrop-filter:blur(8px);color:var(--gold);font:800 16px/1 var(--sans);letter-spacing:.05em;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;box-shadow:0 0 28px rgba(255,209,102,.25)}
-.lbbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .8s cubic-bezier(.2,.85,.2,1)}
-.lbbtn small{flex-basis:100%;font:600 12px/1.2 var(--sans);letter-spacing:.04em;color:var(--mute)}
-.lbbtn:hover,.lbbtn:focus-visible{transform:translateY(-3px);background:linear-gradient(135deg,#ffe08a,var(--gold));color:#2a1c00;box-shadow:0 14px 40px rgba(255,209,102,.45);outline:none}
-.lbbtn:hover small,.lbbtn:focus-visible small{color:#4a3500}
-.lbbtn:hover svg{transform:rotate(-300deg)}
-.lbring{position:absolute;inset:-1px;border-radius:99px;border:2px solid rgba(255,209,102,.6);pointer-events:none;animation:lbpulse 2.6s ease-out infinite}
-@keyframes lbpulse{from{transform:scale(1);opacity:.8}to{transform:scale(1.25,1.6);opacity:0}}
-@media(prefers-reduced-motion:reduce){.lbring{animation:none;opacity:0}.lbbtn:hover svg{transform:none}}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.lbcta{margin:0 0 14px}
+.lbbtn{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;color:var(--gold);font-family:var(--sans);padding:0}
+.lbbtn:focus-visible{outline:none}
+.lbbtn:focus-visible .lbt{box-shadow:0 0 0 3px rgba(127,227,255,.6)}
+.portal{position:relative;display:block;width:200px;height:200px;transform:scale(.2) rotate(-200deg);opacity:0;transition:transform 1.1s cubic-bezier(.2,.9,.2,1.15),opacity .7s}
+.lbcta.on .portal{transform:none;opacity:1}
+.lbcta.off .portal{transform:scale(.3) rotate(160deg);opacity:0;transition-duration:.6s,.5s}
+.portal svg{position:absolute;inset:20px;width:160px;height:160px;overflow:visible;filter:drop-shadow(0 0 18px rgba(255,209,102,.55))}
+.portal .r1{fill:none;stroke:#ffd166;stroke-width:2.5;stroke-dasharray:6 9;stroke-linecap:round;transform-origin:80px 80px;animation:lbspin 22s linear infinite}
+.portal .r2{fill:none;stroke:#7fe3ff;stroke-width:2;stroke-dasharray:1 7;stroke-linecap:round;transform-origin:80px 80px;animation:lbspin 14s linear infinite reverse}
+.portal .tk path{stroke:rgba(255,255,255,.7);stroke-width:2;stroke-linecap:round}
+.portal .hm path,.portal .hh path{stroke:#ffd166;stroke-width:3.5;stroke-linecap:round}
+.portal .hh path{stroke:#fff;stroke-width:4.5}
+.portal .hm,.portal .hh{transform-origin:80px 80px;animation:lbspin 5s linear infinite reverse}
+.portal .hh{animation-duration:60s}
+.portal .oc{position:absolute;left:50%;top:50%;font:800 12px/1 var(--sans);font-style:normal;color:#04264f;background:linear-gradient(135deg,#fff0b8,#ffd166);padding:5px 9px;border-radius:99px;box-shadow:0 4px 14px rgba(0,20,60,.35);--a:var(--o);animation:lborb 18s linear infinite;animation-delay:calc(var(--i)*-3s);transform:rotate(var(--a)) translateX(96px) rotate(calc(var(--a)*-1)) translate(-50%,-50%);font-variant-numeric:tabular-nums}
+@keyframes lborb{from{--a:0deg}to{--a:360deg}}
+@keyframes lbspin{to{transform:rotate(360deg)}}
+.portal .pw{position:absolute;inset:34px;border-radius:50%;border:2px solid rgba(255,209,102,.7);pointer-events:none;animation:lbpulse 2.8s ease-out infinite}
+.portal .p2{animation-delay:1.4s;border-color:rgba(127,227,255,.7)}
+@keyframes lbpulse{from{transform:scale(.8);opacity:.9}to{transform:scale(1.55);opacity:0}}
+.lbt{width:max-content;max-width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:12px 28px;border-radius:99px;border:1.5px solid rgba(255,209,102,.75);background:rgba(3,22,52,.72);backdrop-filter:blur(8px);font:800 17px/1 var(--sans);letter-spacing:.06em;transition:transform .25s,background .25s,color .25s,box-shadow .25s;box-shadow:0 0 26px rgba(255,209,102,.3);opacity:0;transform:translateY(20px);transition:opacity .6s .35s,transform .7s .35s cubic-bezier(.2,.85,.2,1),background .25s,color .25s}
+.lbcta.on .lbt{opacity:1;transform:none}
+.lbcta.off .lbt{opacity:0;transform:translateY(14px);transition-delay:0s}
+.lbt small{flex-basis:100%;font:600 12px/1.2 var(--sans);letter-spacing:.04em;color:var(--mute);text-align:center;margin-top:4px}
+.lbbtn:hover .lbt,.lbbtn:focus-visible .lbt{background:linear-gradient(135deg,#ffe08a,#ffd166);color:#2a1c00;box-shadow:0 14px 40px rgba(255,209,102,.5)}
+.lbbtn:hover .lbt small{color:#4a3500}
+.lbbtn:hover .portal .hm{animation-duration:.9s}.lbbtn:hover .portal .hh{animation-duration:10s}
+.lbbtn:hover .portal .r1{animation-duration:6s}.lbbtn:hover .portal .oc{animation-duration:7s}
+.lbbtn:hover .portal{transform:scale(1.07)}
+.lbcta.zap .portal{transform:scale(1.6) rotate(-120deg);opacity:0;transition:transform .8s cubic-bezier(.5,0,.2,1),opacity .8s}
+@media(prefers-reduced-motion:reduce){.portal,.lbt{transition:opacity .3s;transform:none!important}.portal *{animation:none!important}.portal .oc{transform:rotate(var(--o)) translateX(96px) rotate(calc(var(--o)*-1)) translate(-50%,-50%)}.portal .pw{display:none}}
+@media(max-width:560px){.portal{width:170px;height:170px;margin-bottom:0}.portal svg{inset:15px;width:140px;height:140px}.portal .oc{font-size:11px;transform:rotate(var(--a)) translateX(80px) rotate(calc(var(--a)*-1)) translate(-50%,-50%)}}
 #s7{text-align:center;align-items:center}
 #s7 .wrap{display:flex;flex-direction:column;align-items:center}
 #s7 .slot{height:clamp(210px,25vw,300px);width:min(100%,380px)}
@@ -430,7 +454,7 @@ body.locked{position:fixed;left:0;right:0;width:100%}
  <div class="wrap">
   <div class="slot" data-pose="surface"><i class="ripple"></i><i class="ripple"></i><i class="ripple"></i></div>
   <span class="badge rv"><b>7</b>Back to the Surface · Connect</span>
-  <div class="lbcta rv" style="--d:.04s"><button type="button" class="lbbtn" data-lb><span class="lbring"></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Look back<small>Take a trip through my years</small></button></div>
+  <div class="lbcta" id="lbcta"><button type="button" class="lbbtn" data-lb aria-label="Look back: take a trip through my years"><span class="portal"><svg viewBox="0 0 160 160" aria-hidden="true"><defs><radialGradient id="pg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#0d4a8f"/><stop offset="1" stop-color="#031634"/></radialGradient></defs><circle class="r1" cx="80" cy="80" r="74"/><circle class="r2" cx="80" cy="80" r="64"/><circle cx="80" cy="80" r="52" fill="url(#pg)" stroke="rgba(127,227,255,.6)" stroke-width="2"/><g class="tk"><path d="M80 18v7" transform="rotate(0 80 80)"/><path d="M80 18v7" transform="rotate(30 80 80)"/><path d="M80 18v7" transform="rotate(60 80 80)"/><path d="M80 18v7" transform="rotate(90 80 80)"/><path d="M80 18v7" transform="rotate(120 80 80)"/><path d="M80 18v7" transform="rotate(150 80 80)"/><path d="M80 18v7" transform="rotate(180 80 80)"/><path d="M80 18v7" transform="rotate(210 80 80)"/><path d="M80 18v7" transform="rotate(240 80 80)"/><path d="M80 18v7" transform="rotate(270 80 80)"/><path d="M80 18v7" transform="rotate(300 80 80)"/><path d="M80 18v7" transform="rotate(330 80 80)"/></g><g class="hm"><path d="M80 80V50"/></g><g class="hh"><path d="M80 80V36"/></g><circle cx="80" cy="80" r="4.5" fill="#ffd166"/></svg><i class="oc" style="--o:0deg;--i:0">2014</i><i class="oc" style="--o:60deg;--i:1">2016</i><i class="oc" style="--o:120deg;--i:2">2019</i><i class="oc" style="--o:180deg;--i:3">2021</i><i class="oc" style="--o:240deg;--i:4">2023</i><i class="oc" style="--o:300deg;--i:5">2026</i><span class="pw"></span><span class="pw p2"></span></span><span class="lbt">Look back<small>Take a trip through my years</small></span></button></div>
   <p class="big rv" style="--d:.08s">Let's connect</p>
   <p class="lead rv" style="--d:.14s;margin-inline:auto">Open to data analyst roles in London. Let's create something meaningful together.</p>
   <div class="links rv" style="--d:.2s">
@@ -731,6 +755,9 @@ if(/^#project-/.test(location.hash))history.replaceState(null,'',location.pathna
 </script>
 <script src="gsap.min.js"></script>
 <script src="ScrollTrigger.min.js"></script>
-<script src="life.js"></script><script src="labdata.js"></script><script src="labs.js"></script><script src="lookback.js"></script>
+<script src="life.js"></script><script src="labdata.js"></script><script src="labs.js"></script><script src="lookback.js"></script><script>(function(){var c=document.getElementById('lbcta');if(!c)return;
+if('IntersectionObserver' in window){new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){c.classList.remove('off');c.classList.add('on')}else if(c.classList.contains('on')){c.classList.remove('on');c.classList.add('off')}})},{threshold:.5}).observe(c)}else c.classList.add('on');
+c.addEventListener('click',function(){c.classList.add('zap');setTimeout(function(){c.classList.remove('zap')},1300)});})();</script>
+
 </body>
 </html>
