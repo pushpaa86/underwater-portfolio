@@ -20,6 +20,7 @@ const M=[
 {y:2019,tag:'Aug 2019',t:'B.Tech begins',d:'Started Computer Science and Engineering at TKR College of Engineering. In 2020, took part in the national-level GENOS trivia quiz at JNTUH.',c:['Computer Science','GENOS quiz 2020'],ic:'bulb'},
 {y:2016,tag:'Science and essays',t:'School wins',d:'1st place at school level in Chekumuki Science Samburalu, and an Honorable Mention at the All India Essay Writing Event.',c:[['1st place, science',1],'Honorable Mention, essays'],ic:'cup'},
 {y:2014,tag:'Olympiads and robotics',t:'The beginning',d:'Took part in the SOF International Mathematics Olympiad, then a Robotics Level I programme in 2015.',c:['Maths Olympiad','Robotics Level I'],ic:'bot'}];
+window.__MEM={M:M,P:P};
 let lb,stage,od,rail,prev,next,count,idx=-1,busy=false,opener=null,cols=[],cur=null,built=false;
 const $=(s,r)=>(r||document).querySelector(s);
 function build(){
