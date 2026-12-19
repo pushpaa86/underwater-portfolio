@@ -52,8 +52,6 @@ nav.links a:hover,nav.links a.on{background:rgba(255,255,255,.18)}
 /* ---------- the diver (one character, every scene) ---------- */
 #diver{position:fixed;z-index:2;left:0;top:0;pointer-events:none;will-change:transform}
 #diver .in{position:relative;width:100%;height:100%}
-#diver img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .55s ease,transform .7s cubic-bezier(.2,.9,.2,1);filter:drop-shadow(0 14px 22px rgba(0,25,60,.45))}
-#diver img.on{opacity:1}
 #diver .halo{position:absolute;left:10%;right:10%;top:15%;bottom:10%;border-radius:50%;background:radial-gradient(closest-side,rgba(160,235,255,.38),transparent);filter:blur(12px)}
 
 /* ---------- scenes ---------- */
@@ -145,9 +143,6 @@ h2.pulse{animation:tpulse 1.3s ease-out}
 .steps svg{display:block;margin:0 auto 6px;width:28px;height:28px;stroke:var(--aqua);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .btn{display:inline-flex;align-items:center;gap:8px;font:800 14px var(--sans);letter-spacing:.04em;color:#fff;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.55);padding:12px 22px;border-radius:99px;text-decoration:none;transition:.25s;backdrop-filter:blur(6px)}
 .btn:hover{background:#fff;color:#05264f;transform:translateY(-2px)}
-.jelly{position:absolute;width:70px;height:110px;opacity:.7;animation:jf 9s ease-in-out infinite alternate;pointer-events:none}
-.jelly::before{content:"";position:absolute;inset:0 0 40% 0;border-radius:50% 50% 30% 30%;background:radial-gradient(circle at 40% 30%,rgba(255,255,255,.7),rgba(190,140,255,.55) 45%,rgba(110,70,220,.25));box-shadow:0 0 28px rgba(170,130,255,.8)}
-.jelly::after{content:"";position:absolute;left:12%;right:12%;top:58%;bottom:0;background:repeating-linear-gradient(90deg,rgba(200,170,255,.7) 0 2px,transparent 2px 9px);-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);animation:tent 2.4s ease-in-out infinite alternate}
 @keyframes jf{from{transform:translate(0,0) scale(1)}to{transform:translate(30px,-60px) scale(1.08)}}
 @keyframes tent{to{transform:skewX(8deg) scaleY(1.1)}}
 
@@ -175,12 +170,12 @@ h2.pulse{animation:tpulse 1.3s ease-out}
 .sites .pearl.g .orb{background:radial-gradient(circle at 32% 28%,#fff,#d6f5c4 30%,#7dc864 70%,#3c8a2e);box-shadow:0 0 30px rgba(150,230,120,.6),inset 0 -8px 14px rgba(20,80,20,.5)}
 .maddy{grid-column:1/-1;display:flex;gap:14px;align-items:center;padding:14px 18px;font-size:14px;color:var(--mute)}
 .maddy b{color:#fff}.maddy em{font-style:normal;font:800 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#05264f;background:var(--gold);padding:4px 10px;border-radius:99px;white-space:nowrap}
-.octo{position:absolute;right:2%;bottom:6%;width:120px;height:120px;opacity:.55;pointer-events:none;animation:jf 7s ease-in-out infinite alternate}
 
 /* scene 7 connect */
 #s7{text-align:center;align-items:center}
 #s7 .wrap{display:flex;flex-direction:column;align-items:center}
-#s7 .slot{height:clamp(260px,34vw,430px);width:min(100%,520px)}
+#s7 .slot{height:clamp(210px,25vw,300px);width:min(100%,380px)}
+#s7{padding-top:clamp(76px,10vh,110px);padding-bottom:clamp(60px,8vh,90px)}
 .big{font-family:var(--script),'Brush Script MT',cursive;font-weight:700;font-size:clamp(54px,9vw,120px);line-height:1;margin:0 0 6px;text-shadow:0 4px 30px rgba(0,50,100,.55)}
 .links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
 .pill{display:inline-flex;align-items:center;gap:10px;font:800 15px var(--sans);color:#fff;text-decoration:none;padding:14px 22px;border-radius:99px;background:var(--glass2);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:.25s;overflow-wrap:anywhere}
@@ -192,10 +187,6 @@ footer{position:relative;z-index:3;text-align:center;padding:0 var(--pad) 36px;f
 /* decor (reefs / fish) */
 .decor{position:absolute;left:0;right:0;bottom:0;height:300px;pointer-events:none;z-index:1;-webkit-mask-image:linear-gradient(transparent 0,#000 38%,#000 76%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 38%,#000 76%,transparent 100%)}
 .decor svg{position:absolute;left:0;bottom:0;width:100%;height:100%;will-change:transform}
-.fish{position:absolute;left:-90px;width:46px;height:22px;opacity:.45;pointer-events:none;z-index:1;animation:fish linear infinite}
-@keyframes fish{to{transform:translateX(calc(100vw + 200px))}}
-.fish svg{width:100%;height:100%;animation:wag .5s ease-in-out infinite alternate}
-@keyframes wag{to{transform:skewX(-8deg)}}
 
 /* ---------- project detail view ---------- */
 #detail{position:fixed;inset:0;z-index:100;visibility:hidden;pointer-events:none}
@@ -277,6 +268,7 @@ body.locked{position:fixed;left:0;right:0;width:100%}
  .l,.rv,.role,.intro,.cta{opacity:1!important;transform:none!important;filter:none!important}
 }
 </style>
+<link rel="stylesheet" href="life.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ripple" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence id="rt" type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="2" seed="4"/><feDisplacementMap id="rd" in="SourceGraphic" scale="46"/></filter></svg>
@@ -291,9 +283,9 @@ body.locked{position:fixed;left:0;right:0;width:100%}
 <nav id="gauge" aria-label="Dive depth: jump to a scene"></nav>
 
 <div id="diver" aria-hidden="true"><div class="in"><div class="halo"></div>
- <img data-s="surface" src="surface.webp" alt="" width="354" height="252">
- <img data-s="dive" src="dive.webp" alt="" width="270" height="214">
- <img data-s="swim" src="swim.webp" alt="" width="344" height="196">
+ <div class="pose rig surf" data-s="surface"><img data-l="body" src="surf_body.webp" alt="" width="354" height="252"><img data-l="hair" src="surf_hair.webp" alt="" width="354" height="252"><img data-l="splash" src="surf_splash.webp" alt="" width="354" height="252"></div>
+ <img class="pose" data-s="dive" src="dive.webp" alt="" width="270" height="214">
+ <div class="pose rig sw" data-s="swim"><img data-l="body" src="swim_body.webp" alt="" width="344" height="196"><img data-l="legs" src="swim_legs.webp" alt="" width="344" height="196"><img data-l="arm" src="swim_arm.webp" alt="" width="344" height="196"><img data-l="hair" src="swim_hair.webp" alt="" width="344" height="196"></div>
 </div></div>
 
 <main id="page">
@@ -346,7 +338,6 @@ body.locked{position:fixed;left:0;right:0;width:100%}
 
 <!-- 4 -->
 <section class="scene" id="s4" data-name="Deep Ocean" data-depth="22">
- <i class="jelly" style="left:6%;top:14%"></i><i class="jelly" style="right:9%;top:46%;transform:scale(.7);animation-delay:-3s"></i><i class="jelly" style="left:44%;top:6%;transform:scale(.5);animation-delay:-6s"></i>
  <div class="wrap">
   <div class="slot" data-pose="swim" data-face="right"></div>
   <div>
@@ -386,7 +377,6 @@ body.locked{position:fixed;left:0;right:0;width:100%}
 <!-- 6 -->
 <section class="scene" id="s6" data-name="Creative Lagoon" data-depth="16">
  <div class="decor" data-coral="reef3"></div>
- <svg class="octo" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="og" cx=".4" cy=".3"><stop offset="0" stop-color="#ffb6d9"/><stop offset="1" stop-color="#c0458f"/></radialGradient></defs><ellipse cx="60" cy="42" rx="34" ry="30" fill="url(#og)"/><circle cx="48" cy="42" r="6" fill="#fff"/><circle cx="72" cy="42" r="6" fill="#fff"/><circle cx="49" cy="43" r="3" fill="#2a1040"/><circle cx="73" cy="43" r="3" fill="#2a1040"/><g stroke="url(#og)" stroke-width="9" stroke-linecap="round" fill="none"><path d="M34 62c-8 14-2 26-14 34M46 68c-4 14 2 22-6 32M60 70v32M74 68c4 14-2 22 6 32M86 62c8 14 2 26 14 34"/></g></svg>
  <div class="wrap">
   <div class="slot" data-pose="swim" data-face="right"></div>
   <div>
@@ -547,9 +537,6 @@ function coral(kind,w,seed){const R=rng(seed),cols=PAL[kind],out=[];const H=300;
  return out.join('')}
 const decors=$$('.decor');decors.forEach((d,i)=>{d.innerHTML=coral(d.dataset.coral,1600,11+i*7)});
 
-/* a few fish */
-[[ '#s2',9,'#ffb04a',26],['#s2',42,'#44d6c4',34],['#s3',30,'#ff7aa8',30],['#s6',8,'#ffd166',22],['#s6',74,'#9b8cff',38]].forEach(([s,top,c,dur],i)=>{if(reduce)return;const f=document.createElement('div');f.className='fish';f.style.cssText=`top:${top}%;animation-duration:${dur}s;animation-delay:${-i*7}s;transform:scale(${.8+i%3*.25})`;
- f.innerHTML=`<svg viewBox="0 0 46 22"><path d="M2 11C10 1 28 1 36 11 28 21 10 21 2 11z" fill="${c}"/><path d="M34 11l11-8v16z" fill="${c}"/><circle cx="9" cy="9" r="1.6" fill="#05264f"/></svg>`;$(s).appendChild(f)});
 
 /* ------------------------------------------------ particle canvas: bubbles, snow, bursts */
 const cv=$('#fx'),cx=cv.getContext('2d');let W,H,dpr;
@@ -568,43 +555,70 @@ function drawFx(depth,vel){cx.clearRect(0,0,W,H);
   cx.strokeStyle=`rgba(230,250,255,${(b.l*.8).toFixed(2)})`;cx.fillStyle=`rgba(255,255,255,${(b.l*.15).toFixed(2)})`;cx.beginPath();cx.arc(b.x,b.y,b.r,0,6.283);cx.fill();cx.stroke()}}
 
 /* ------------------------------------------------ the diver: one character follows each scene's slot */
-const dv=$('#diver'),simg=Object.fromEntries($$('img',dv).map(i=>[i.dataset.s,i]));
+const dv=$('#diver'),simg=Object.fromEntries($$('.pose',dv).map(i=>[i.dataset.s,i]));
 const slots=scenes.map(s=>$('.slot',s));
 console.assert(slots.every(Boolean),'slot missing');
 const base={surface:[354,252],dive:[270,214],swim:[344,196]};
-let st={x:0,y:0,w:300,sprite:'',scene:-1,flip:1,rot:0},diveUntil=0,lastY=scrollY,vel=0,locked=false,t=0;
+const D=window.__dv={x:0,y:0,w:300,flip:1,pose:'surface',act:0,f:0,depth:0,vel:0,locked:false,introDone:false};
+let st={x:0,y:0,w:300,sprite:'',scene:-1,flip:1,rot:0},diveUntil=0,lastY=scrollY,vel=0,locked=false,t=0,vyS=0;
+const ease3=p=>1-Math.pow(1-p,3);
+/* intro: she swims in from the right, then pops up at the surface */
+const INTRO=reduce||scrollY>40?0:2900,introAt=performance.now()+650;
+if(!INTRO)D.introDone=true;
+/* where she roams inside each scene, so she moves between the things she is introducing */
+function roam(act,tm,k){
+ switch(act){
+  case 1:return[Math.sin(tm/2100)*150*k,50+Math.sin(tm/1500)*42];          /* weaves between skill bubbles */
+  case 2:return[Math.sin(tm/3300)*250*k,Math.sin(tm/2300)*18];            /* sweeps along the project cards */
+  case 3:return[Math.sin(tm/5100)*70*k,Math.sin(tm/3700)*54];             /* drifts through the data */
+  case 4:return[-90*k*(.5+.5*Math.sin(tm/3600)),Math.sin(tm/2900)*18];    /* approaches the glowing papers */
+  case 5:return[Math.cos(tm/2600)*110*k,Math.sin(tm/2600)*30];            /* circles the web-build cards */
+  default:return[0,0]}}
 function setSprite(n){if(st.sprite===n)return;st.sprite=n;for(const k in simg)simg[k].classList.toggle('on',k===n)}
 function diverFrame(f){
- const act=Math.min(Math.round(f),6);
+ const act=Math.min(Math.round(f),6),now=performance.now();
  if(act!==st.scene){const prev=st.scene;st.scene=act;
   if(prev>=0){burst(st.x+st.w/2,st.y+st.w*.3,reduce?0:46);const h=$$('h2',scenes[act])[0];if(h&&!reduce){h.classList.remove('pulse');void h.offsetWidth;h.classList.add('pulse')}}
-  if(prev===0&&act===1)diveUntil=performance.now()+1100}
+  if(prev===0&&act===1)diveUntil=now+1100}
+ const intro=INTRO&&act===0&&now<introAt+INTRO;
+ if(INTRO&&!intro&&!D.introDone){D.introDone=true;burst(st.x+st.w/2,st.y+st.w*.4,40)}
+ const ascend=act===6&&f<5.93;                       /* rising toward the surface */
  let pose=slots[act].dataset.pose;
- if(performance.now()<diveUntil)pose='dive';
+ if(now<diveUntil)pose='dive';
+ if(intro||ascend)pose='swim';
  setSprite(pose);
  const r=slots[act].getBoundingClientRect();
  let w=clamp(Math.min(r.width*.92,r.height*1.7),vw<820?110:170,vw<820?300:520);
  if(pose==='swim')w=Math.min(w*1.05,vw<820?150:330);
  if(pose==='dive')w=Math.min(w,vw<820?130:230);
- const h=w*(base[pose==='dive'?'swim':pose][1]/base[pose==='dive'?'swim':pose][0])*1.0;
+ const h=w*(base[pose==='dive'?'swim':pose][1]/base[pose==='dive'?'swim':pose][0]);
  let cxs=r.left+r.width/2,cys=r.top+r.height/2;
+ if(pose==='surface')cys=r.bottom-r.height*.12-w*.287;     // her splash line sits on the waterline (where the waves are)
+ if(intro){const p=clamp((now-introAt)/INTRO,0,1),e=ease3(p);cxs=lerp(vw+w,cxs,e);cys=cys+vh*.12*Math.pow(1-p,1.4)+Math.sin(p*9)*10*(1-p)}
+ else if(pose==='swim'&&!ascend&&!reduce){const[dx,dy]=roam(act,now,Math.min(vw/1280,1));cxs+=dx;cys+=dy}
  // keep her on screen while the slot scrolls away, inside the current scene
  const sr=scenes[act].getBoundingClientRect(),m=vw<820?10:24;
  const boxH=w*.7;
  cys=clamp(cys,Math.max(sr.top,0)+boxH/2+70,Math.min(sr.bottom,vh)-boxH/2-(vw<820?20:30));
  cxs=clamp(cxs,w/2+m,vw-w/2-m-(vw>820?36:0));
- const k=reduce?1:.1;
- if(st.scene>=0&&st.w===300&&!st._i){st.x=cxs-w/2;st.y=cys-boxH/2;st.w=w;st._i=1}
+ const k=reduce?1:(intro?.07:.1);
+ if(st.scene>=0&&st.w===300&&!st._i){st.x=intro?vw+w:cxs-w/2;st.y=cys-boxH/2;st.w=w;st._i=1}
+ const ox=st.x,oy=st.y;
  st.x=lerp(st.x,cxs-w/2,k);st.y=lerp(st.y,cys-boxH/2,k);st.w=lerp(st.w,w,k);
- const flip=(pose==='swim'||pose==='dive')&&slots[act].dataset.face==='right'&&r.left+r.width/2>vw*.5?-1:1;
- // swim sprite faces right; flip so she faces the content when she is on the right
- st.flip=lerp(st.flip,flip,reduce?1:.15);
- const bob=reduce?0:Math.sin(t/900)*8,tilt=reduce?0:Math.sin(t/1300)*2.2+clamp(vel*.06,-7,7);
- const surfaceRise=pose==='surface'&&act===6?-4:0;
+ vyS=lerp(vyS,st.y-oy,.15);
+ let face=(pose==='swim'||pose==='dive')&&slots[act].dataset.face==='right'&&r.left+r.width/2>vw*.5?-1:1;
+ if(intro)face=-1;                                   // swimming in from the right: faces left
+ if(ascend)face=1;
+ st.flip=lerp(st.flip,face,reduce?1:.12);
+ const bob=reduce?0:Math.sin(t/900)*8;
+ let tilt=reduce?0:Math.sin(t/1300)*2.2+clamp(vel*.06,-7,7);
+ if(pose==='swim'&&!reduce)tilt+=clamp(vyS*1.6,-12,12)*Math.sign(st.flip||1);   // nose follows her climb or dive
+ if(ascend)tilt=-36*Math.sign(st.flip||1)+Math.sin(t/700)*2;
  dv.style.width=st.w+'px';dv.style.height=(st.w*.72)+'px';
  const dp=pose==='dive'?'rotate(8deg)':'';
- dv.style.transform=`translate3d(${st.x.toFixed(1)}px,${(st.y+bob).toFixed(1)}px,0) rotate(${(tilt+surfaceRise).toFixed(2)}deg)`;
- dv.querySelector('.in').style.transform=`scaleX(${st.flip.toFixed(2)}) ${dp}`}
+ dv.style.transform=`translate3d(${st.x.toFixed(1)}px,${(st.y+bob).toFixed(1)}px,0) rotate(${tilt.toFixed(2)}deg)`;
+ dv.querySelector('.in').style.transform=`scaleX(${st.flip.toFixed(2)}) ${dp}`;
+ D.x=st.x;D.y=st.y+bob;D.w=st.w;D.flip=st.flip;D.pose=pose;D.act=act;D.f=f}
 
 /* ------------------------------------------------ parallax + main loop */
 const decorSvg=decors.map(d=>[...$$('svg',d)]);
@@ -615,7 +629,7 @@ function frame(now){
   decors.forEach((d,i)=>{const r=d.parentNode.getBoundingClientRect();if(r.bottom<-300||r.top>vh+300)return;const o=(r.bottom-vh)*-.08;decorSvg[i][0].style.transform=`translateY(${(o*1.4).toFixed(1)}px)`;decorSvg[i][1].style.transform=`translateY(${(o*.5).toFixed(1)}px)`});
   const cur=Math.min(Math.round(f),6);gl.forEach((a,i)=>a.classList.toggle('on',i===cur));
   nl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+scenes[cur].id));
-  diverFrame(f);drawFx(depth,vel)}
+  D.depth=depth;D.vel=vel;diverFrame(f);drawFx(depth,vel)}
  }catch(err){console.error(err)}
  requestAnimationFrame(frame)}
 addEventListener('resize',()=>{size();measure()});
@@ -644,7 +658,7 @@ function render(k){const p=PROJ[k];const L=list(k),i=L.indexOf(k),nx=L[(i+1)%L.l
  requestAnimationFrame(()=>requestAnimationFrame(()=>{$$('.bar i',body).forEach(b=>b.style.width=b.dataset.w+'%');$$('.donut',body).forEach(d=>{d.style.transition='none';d.style.setProperty('--p',d.dataset.p)})}))}
 function openD(k,from,swap){
  if(!PROJ[k])return;
- if(!det.classList.contains('open')){savedY=scrollY;opener=from||null;locked=true;
+ if(!det.classList.contains('open')){savedY=scrollY;opener=from||null;locked=true;D.locked=true;
   document.body.classList.add('locked');document.body.style.top=(-savedY)+'px';
   history.pushState({proj:k},'','#project-'+k)}
  else if(swap)history.replaceState({proj:k},'','#project-'+k);
@@ -659,7 +673,7 @@ function closeD(fromPop){
  setTimeout(()=>{det.classList.remove('open','closing');det.setAttribute('aria-hidden','true');
   document.body.classList.remove('locked');document.body.style.top='';
   const h=document.documentElement;h.style.scrollBehavior='auto';window.scrollTo(0,savedY);h.style.scrollBehavior='';
-  locked=false;lastY=savedY;closing=false;openKey=null;
+  locked=false;D.locked=false;lastY=savedY;closing=false;openKey=null;
   if(opener)opener.focus({preventScroll:true})},420)}
 document.addEventListener('click',e=>{
  const o=e.target.closest('[data-open]');if(o){e.preventDefault();openD(o.dataset.open,o,o.hasAttribute('data-swap'));return}
@@ -677,5 +691,8 @@ $('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await 
 if(/^#project-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);
 })();
 </script>
+<script src="gsap.min.js"></script>
+<script src="ScrollTrigger.min.js"></script>
+<script src="life.js"></script>
 </body>
 </html>

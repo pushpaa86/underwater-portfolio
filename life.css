@@ -1,0 +1,122 @@
+/* ============ LIVING OCEAN: creatures, plants, waves, character rig ============ */
+.scene{isolation:isolate}
+.life{position:absolute;inset:0;pointer-events:none;overflow:hidden;contain:layout paint}
+.lyr{position:absolute;inset:0;will-change:transform}
+.lyr.back{z-index:-1;opacity:.6}
+.lyr.mid{z-index:0}
+.lyr.front{z-index:4}
+.ag{position:absolute;left:0;top:0;transform-origin:50% 50%}
+.ag svg{display:block;width:100%;height:100%;overflow:visible}
+
+/* ---- fish: tail + fin wag (CSS), body swish ---- */
+.ag .tl{transform-box:fill-box;transform-origin:100% 50%;animation:tw var(--tw,.42s) ease-in-out infinite alternate;animation-delay:var(--td,0s)}
+.ag .fn{transform-box:fill-box;transform-origin:50% 100%;animation:fw calc(var(--tw,.42s)*1.7) ease-in-out infinite alternate}
+.ag .bd{transform-box:fill-box;transform-origin:100% 50%;animation:sw var(--tw,.42s) ease-in-out infinite alternate;animation-delay:var(--td,0s)}
+@keyframes tw{from{transform:rotate(-22deg) scaleX(.9)}to{transform:rotate(22deg) scaleX(1.05)}}
+@keyframes fw{from{transform:skewX(-9deg)}to{transform:skewX(9deg)}}
+@keyframes sw{from{transform:skewY(-2.2deg)}to{transform:skewY(2.2deg)}}
+.glowfish{filter:drop-shadow(0 0 7px rgba(110,255,230,.95)) drop-shadow(0 0 16px rgba(90,200,255,.55))}
+.glowfish .sp{animation:tw2 1.8s ease-in-out infinite alternate}
+@keyframes tw2{from{opacity:.35}to{opacity:1}}
+
+/* ---- turtle / ray / gull ---- */
+.turtle .ff{transform-box:fill-box;transform-origin:15% 30%;animation:flip 1.9s ease-in-out infinite alternate}
+.turtle .ff2{transform-box:fill-box;transform-origin:15% 70%;animation:flip 1.9s ease-in-out infinite alternate-reverse}
+.turtle .rf{transform-box:fill-box;transform-origin:85% 40%;animation:flip2 1.9s ease-in-out infinite alternate}
+.turtle .hd{transform-box:fill-box;transform-origin:0 60%;animation:nod 3.8s ease-in-out infinite alternate}
+@keyframes flip{from{transform:rotate(-24deg)}to{transform:rotate(30deg)}}
+@keyframes flip2{from{transform:rotate(14deg)}to{transform:rotate(-14deg)}}
+@keyframes nod{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+.ray .wg{transform-box:fill-box;transform-origin:50% 50%;animation:wing 2.6s ease-in-out infinite alternate}
+.ray .wg.b{animation-direction:alternate;transform-origin:50% 50%}
+@keyframes wing{from{transform:scaleY(.62)}to{transform:scaleY(1.08)}}
+.ray .tailr{transform-box:fill-box;transform-origin:100% 50%;animation:tw 2.6s ease-in-out infinite alternate}
+.gull .w1{transform-box:fill-box;transform-origin:100% 100%;animation:gw .62s ease-in-out infinite alternate}
+.gull .w2{transform-box:fill-box;transform-origin:0 100%;animation:gw2 .62s ease-in-out infinite alternate}
+@keyframes gw{from{transform:rotate(18deg)}to{transform:rotate(-26deg)}}
+@keyframes gw2{from{transform:rotate(-18deg)}to{transform:rotate(26deg)}}
+
+/* ---- jellyfish ---- */
+.jf svg{filter:drop-shadow(0 0 14px rgba(170,140,255,.75)) drop-shadow(0 0 30px rgba(110,220,255,.4))}
+.jf .bell{transform-box:fill-box;transform-origin:50% 0;animation:jp var(--jp,2.8s) cubic-bezier(.45,0,.3,1) infinite;animation-delay:var(--jd,0s)}
+.jf .ten{transform-box:fill-box;transform-origin:50% 0;animation:jt var(--jp,2.8s) cubic-bezier(.45,0,.3,1) infinite,jsway 4.5s ease-in-out infinite alternate;animation-delay:var(--jd,0s),var(--jd,0s)}
+@keyframes jp{0%{transform:scale(1,1)}28%{transform:scale(.86,1.12)}60%{transform:scale(1.07,.9)}100%{transform:scale(1,1)}}
+@keyframes jt{0%{transform:scaleY(1)}28%{transform:scaleY(1.18)}60%{transform:scaleY(.9)}100%{transform:scaleY(1)}}
+@keyframes jsway{from{transform:skewX(-7deg)}to{transform:skewX(7deg)}}
+
+/* ---- octopus ---- */
+.octo2 svg{filter:drop-shadow(0 8px 14px rgba(0,30,70,.35))}
+.octo2 .tn{transform-box:fill-box;transform-origin:50% 0;animation:tnw var(--ot,2.2s) ease-in-out infinite alternate;animation-delay:var(--od,0s)}
+@keyframes tnw{from{transform:rotate(-13deg)}to{transform:rotate(15deg)}}
+.octo2 .mantle{transform-box:fill-box;transform-origin:50% 100%;animation:mant 2.4s ease-in-out infinite}
+@keyframes mant{0%,100%{transform:scale(1,1)}50%{transform:scale(1.05,.95)}}
+.octo2 .eye{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+
+/* ---- data chips floating in the deep ---- */
+.chip svg{filter:drop-shadow(0 0 10px rgba(130,230,255,.6))}
+.chip{opacity:.72}
+
+/* ---- flora: seaweed, kelp, anemones (behind cards, in front of back layer) ---- */
+.flora{position:absolute;left:0;right:0;bottom:0;height:min(300px,34vh);pointer-events:none;z-index:1;overflow:hidden}
+.flora svg{position:absolute;bottom:0;overflow:visible;transform-box:fill-box;transform-origin:50% 100%}
+.flora .sw{animation:fsway var(--sd,5s) ease-in-out infinite alternate;animation-delay:var(--sl,0s)}
+@keyframes fsway{from{transform:rotate(calc(var(--sa,6deg)*-1)) skewX(-4deg)}to{transform:rotate(var(--sa,6deg)) skewX(5deg)}}
+.flora .blade{transform-box:fill-box;transform-origin:50% 100%;animation:blade var(--bd,4s) ease-in-out infinite alternate;animation-delay:var(--bl,0s)}
+@keyframes blade{from{transform:skewX(-9deg) scaleY(.97)}to{transform:skewX(9deg) scaleY(1.03)}}
+.flora .tent{transform-box:fill-box;transform-origin:50% 100%;animation:tent2 var(--bd,2.6s) ease-in-out infinite alternate;animation-delay:var(--bl,0s)}
+@keyframes tent2{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+
+/* ---- waves (surface scenes) ---- */
+.sky{position:absolute;left:0;right:0;top:0;height:var(--wl,66%);background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(214,246,255,.2) 55%,rgba(190,238,255,.04));pointer-events:none;z-index:-2;
+ -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.waves{position:absolute;left:0;right:0;top:calc(var(--wl,66%) - 34px);height:120px;pointer-events:none;z-index:-1;overflow:hidden}
+.waves svg{position:absolute;left:0;top:0;width:200%;height:100%;animation:wvx var(--wt,14s) linear infinite;will-change:transform}
+.waves svg.w2{animation-duration:calc(var(--wt,14s)*1.7);animation-direction:reverse;top:12px;opacity:.7}
+.waves svg.w3{animation-duration:calc(var(--wt,14s)*.7);top:24px;opacity:.5}
+@keyframes wvx{to{transform:translateX(-50%)}}
+.glints{position:absolute;left:0;right:0;top:var(--wl,66%);height:150px;pointer-events:none;z-index:-1}
+.glints i{position:absolute;height:3px;border-radius:50%;background:radial-gradient(closest-side,#fff,rgba(255,255,255,0));opacity:0;animation:glint var(--gd,3s) ease-in-out infinite;animation-delay:var(--gl,0s)}
+@keyframes glint{0%,100%{opacity:0;transform:scaleX(.3)}50%{opacity:.95;transform:scaleX(1)}}
+
+/* ---- fixed layers ---- */
+#fxl{position:fixed;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
+#bright{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(120% 70% at 62% -6%,rgba(255,255,230,.95),rgba(190,240,255,.55) 38%,rgba(150,225,255,0) 75%);mix-blend-mode:screen}
+
+/* ---- the character rig ---- */
+#diver .pose{position:absolute;opacity:0;transition:opacity .55s ease;filter:drop-shadow(0 14px 22px rgba(0,25,60,.45))}
+#diver .pose.on{opacity:1}
+#diver img.pose{left:0;top:0;width:100%;height:100%;object-fit:contain}
+#diver .rig{left:0;width:100%}
+#diver .rig.sw{aspect-ratio:344/196;top:50%;margin-top:-28.5%}
+#diver .rig.surf{aspect-ratio:354/252;top:0}
+#diver .rig img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;will-change:transform}
+#diver .bubbles-o{position:absolute}
+
+/* guide speech bubble */
+#say{position:fixed;z-index:6;left:0;top:0;pointer-events:none;max-width:min(260px,calc(100vw - 80px));padding:10px 15px;border-radius:18px 18px 18px 4px;background:rgba(255,255,255,.94);color:#06305f;font:700 14px/1.35 var(--sans);box-shadow:0 12px 30px -10px rgba(0,30,80,.6);opacity:0;transition:opacity .45s ease;will-change:transform}
+#say.on{opacity:1}
+@media (max-width:820px){#say{font-size:12.5px;padding:8px 12px;max-width:min(210px,calc(100vw - 90px))}}
+
+/* cue glows on cards (don't touch transform so hover/tilt still work) */
+.cue{animation:cue 1.5s ease-out}
+@keyframes cue{0%{box-shadow:0 0 0 0 rgba(150,235,255,0)}35%{box-shadow:0 0 0 3px rgba(190,245,255,.9),0 0 34px 6px rgba(130,225,255,.75)}100%{box-shadow:0 0 0 0 rgba(150,235,255,0)}}
+.edu li.pubglow{animation:pubg 3.2s ease-in-out infinite;animation-delay:var(--pg,0s);border-radius:14px}
+@keyframes pubg{0%,100%{box-shadow:0 0 0 0 rgba(150,255,235,0),inset 0 0 0 0 rgba(150,255,235,0)}50%{box-shadow:0 0 26px 2px rgba(120,255,230,.45),inset 0 0 22px rgba(120,255,230,.16)}}
+
+@media (prefers-reduced-motion:reduce){
+ .ag *,.flora *,.waves svg,.glints i,.cue,.edu li.pubglow{animation:none!important}
+ #say,#diver .pose{transition:none}
+ .name .l,.ripple{animation:none!important}
+ .ripple{opacity:.5}
+}
+
+/* ---- performance: pause what is off screen, thin out far layers, lite mode for slow devices ---- */
+.scene.off .ag *,.scene.off .flora *,.scene.off .waves svg,.scene.off .glints i{animation-play-state:paused!important}
+.lyr.back .bd,.lyr.back .fn{animation:none}
+.lyr.mid .fn{animation:none}
+html.lite .ag .bd,html.lite .ag .fn,html.lite .flora .tent,html.lite .glints,html.lite .jf svg,html.lite .glowfish,html.lite .octo2 svg,html.lite .chip svg{animation:none!important;filter:none!important}
+html.lite .lyr.back .tl{animation:none}
+html.lite #diver .pose{filter:none}
+#bright{display:none}
+#bright.on{display:block}
