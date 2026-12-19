@@ -240,7 +240,18 @@ labs.diss=host=>{const D=L.diss,fc=D.fc;
     bars.append(mk('p','lnote',`<b>RMSE for ${esc(games[i])}</b> (lower is better):`));hbars(bars,rows,{max:Math.max(...rows.map(x=>x.v))*1.08,fmt:v=>v.toFixed(3)});bars.append(note(`Lowest error: <b>${rows.find(x=>x.v===mn).n}</b>.`))};
    h.append(tabs(games,0,draw),box,note('Vertical axis: monthly active users in millions, from the project\'s game metadata, which is partly illustrative.'),bars);draw(0);
    const win=D.rmse.filter(r=>r[3]<=Math.min(...[r[1],r[2]].filter(v=>v!=null))).length;
-   h.append(insight(`<b>Insight:</b> Holt had the lowest error in <b>${win} of ${D.rmse.length}</b> games. ARX, the model that adds sentiment, was tested on one game only (Minecraft) and did not beat the simpler AR(1) there, so these results do not show that sentiment improves the forecast.`))}}
+   h.append(insight(`<b>Insight:</b> Holt had the lowest error in <b>${win} of ${D.rmse.length}</b> games. ARX, the model that adds sentiment, was tested on one game only (Minecraft) and did not beat the simpler AR(1) there. The next step shows why.`))}},
+ {t:'Why ARX is inconclusive',sub:'ARX only helps if sentiment moves together with users. These checks, run on all games, show how much signal there is.',draw:h=>{
+   const C=D.corr,nm=s=>s.replace(/\b\w/g,c=>c.toUpperCase()).replace(/\bCs2\b/,'CS2').replace(/\bEa\b/,'EA').replace(/\bGta\b/,'GTA');
+   const sg=C.same.filter(r=>r[2]<.05),lg=C.lag.filter(r=>r[2]<.05);
+   const k=mk('div','kpis');[[C.flat.length+' of '+C.total,'games with flat sentiment: one value for all 36 months'],[sg.length+' of '+C.same.length,'games where same-month sentiment and users are significantly related'],[lg.length+' of '+C.lag.length,"games where last month's sentiment predicts users"]].forEach((x,i)=>{const b=mk('div','kpi'+(i?'':' on'),`<b>${x[0]}</b><span>${x[1]}</span>`);k.append(b)});h.append(k);
+   h.append(mk('p','lnote','<b>Spread of correlations</b> (r) between monthly sentiment and users. Each bar counts games; tap one to list them.'));
+   const box=mk('div'),dl={};let cur=0;const sets=[['Same month',C.same],["Last month's sentiment",C.lag]];
+   const draw=i=>{cur=i;box.replaceChildren();const data=sets[i][1],bins=[];for(let b=-5;b<4;b++)bins.push({lo:b/10,hi:(b+1)/10,g:[]});
+    data.forEach(r=>{const j=Math.min(8,Math.max(0,Math.floor(r[1]*10)+5));bins[j].g.push(r)});
+    vbars(box,bins.map(b=>({l:(b.lo>0?'+':'')+b.lo.toFixed(1),v:[b.g.length],t:`<b>r from ${b.lo.toFixed(1)} to ${b.hi.toFixed(1)}</b>: ${b.g.length} game${b.g.length===1?'':'s'}`+(b.g.length?`<br>${b.g.sort((x,y)=>x[1]-y[1]).map(r=>nm(r[0])+' ('+r[1].toFixed(2)+(r[2]<.05?', significant':'')+')').join(', ')}`:'')})),{label:'Distribution of correlations',h:190,yf:v=>Math.round(v),onSel:it=>dl.set(it.t)})};
+   h.append(tabs(sets.map(s=>s[0]),0,draw),box);dl.set=det(h,'Tap a bar to see which games fall in it.');draw(0);
+   h.append(insight(`<b>Insight:</b> ${C.flat.length} of ${C.total} games have no real sentiment variation, so ARX cannot be run on them. Among the games that do, the relationship is close to zero, and the ${sg.length} significant ones (${sg.map(r=>nm(r[0])+' '+(r[1]>0?'+':'')+r[1].toFixed(2)).join(' and ')}) point in opposite directions, about what chance alone would give across ${C.same.length} tests. So ARX was inconclusive because the data carries little signal, not because the method failed. Testing it properly needs reliable monthly sentiment and user figures.`))}}
  ])};
 
 function shop(host,c){
