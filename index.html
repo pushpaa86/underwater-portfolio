@@ -195,6 +195,16 @@ h2.pulse{animation:tpulse 1.3s ease-out}
 .maddy b{color:#fff}.maddy em{font-style:normal;font:800 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#05264f;background:var(--gold);padding:4px 10px;border-radius:99px;white-space:nowrap}
 
 /* scene 7 connect */
+.lbcta{margin:0 0 18px}
+.lbbtn{position:relative;display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;padding:14px 26px;border-radius:99px;border:1.5px solid rgba(255,209,102,.7);background:rgba(3,22,52,.72);backdrop-filter:blur(8px);color:var(--gold);font:800 16px/1 var(--sans);letter-spacing:.05em;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;box-shadow:0 0 28px rgba(255,209,102,.25)}
+.lbbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .8s cubic-bezier(.2,.85,.2,1)}
+.lbbtn small{flex-basis:100%;font:600 12px/1.2 var(--sans);letter-spacing:.04em;color:var(--mute)}
+.lbbtn:hover,.lbbtn:focus-visible{transform:translateY(-3px);background:linear-gradient(135deg,#ffe08a,var(--gold));color:#2a1c00;box-shadow:0 14px 40px rgba(255,209,102,.45);outline:none}
+.lbbtn:hover small,.lbbtn:focus-visible small{color:#4a3500}
+.lbbtn:hover svg{transform:rotate(-300deg)}
+.lbring{position:absolute;inset:-1px;border-radius:99px;border:2px solid rgba(255,209,102,.6);pointer-events:none;animation:lbpulse 2.6s ease-out infinite}
+@keyframes lbpulse{from{transform:scale(1);opacity:.8}to{transform:scale(1.25,1.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.lbring{animation:none;opacity:0}.lbbtn:hover svg{transform:none}}
 #s7{text-align:center;align-items:center}
 #s7 .wrap{display:flex;flex-direction:column;align-items:center}
 #s7 .slot{height:clamp(210px,25vw,300px);width:min(100%,380px)}
@@ -420,6 +430,7 @@ body.locked{position:fixed;left:0;right:0;width:100%}
  <div class="wrap">
   <div class="slot" data-pose="surface"><i class="ripple"></i><i class="ripple"></i><i class="ripple"></i></div>
   <span class="badge rv"><b>7</b>Back to the Surface · Connect</span>
+  <div class="lbcta rv" style="--d:.04s"><button type="button" class="lbbtn" data-lb><span class="lbring"></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Look back<small>Take a trip through my years</small></button></div>
   <p class="big rv" style="--d:.08s">Let's connect</p>
   <p class="lead rv" style="--d:.14s;margin-inline:auto">Open to data analyst roles in London. Let's create something meaningful together.</p>
   <div class="links rv" style="--d:.2s">
