@@ -42,7 +42,7 @@ function build(){
  lb.addEventListener('touchend',e=>{if(ty==null)return;const d=ty-e.changedTouches[0].clientY;ty=null;if(Math.abs(d)>50)step(d>0?1:-1)},{passive:true});
  built=true}
 function step(d){if(idx===-1&&d>0){go(0);return}go(Math.max(0,Math.min(M.length-1,idx+d)))}
-function setYear(y){const s=String(y);cols.forEach((c,i)=>{c.style.transform='translateY('+(-(+s[i]))+'em)';c.style.transitionDelay=reduce?'0s':(i*70)+'ms'})}
+function setYear(y){const s=String(y);cols.forEach((c,i)=>{c.style.transform='translateY('+(-(+s[i])*1.2)+'em)';c.style.transitionDelay=reduce?'0s':(i*70)+'ms'})}
 function bubbles(n){if(reduce)return;const w=innerWidth,h=innerHeight;for(let i=0;i<n;i++){const s=6+Math.random()*22,b=document.createElement('span');b.className='bub';b.style.cssText='left:'+Math.random()*w+'px;width:'+s+'px;height:'+s+'px';lb.appendChild(b);
  const a=b.animate([{transform:'translate(0,0)',opacity:.9},{transform:'translate('+(Math.random()*60-30)+'px,'+(-h-60)+'px)',opacity:0}],{duration:1100+Math.random()*1300,delay:Math.random()*250,easing:'cubic-bezier(.3,.6,.4,1)'});a.onfinish=()=>b.remove()}}
 function ring(x,y){if(reduce)return;const r=document.createElement('span');r.className='ring';r.style.cssText='left:'+(x-20)+'px;top:'+(y-20)+'px;width:40px;height:40px';lb.appendChild(r);const a=r.animate([{transform:'scale(.2)',opacity:.9},{transform:'scale(14)',opacity:0}],{duration:1000,easing:'ease-out'});a.onfinish=()=>r.remove()}
