@@ -90,6 +90,12 @@ h2.pulse{animation:tpulse 1.3s ease-out}
 .go .cta{opacity:1}
 .cta:hover{transform:translateY(-3px);box-shadow:0 16px 36px -8px rgba(255,200,80,.95),inset 0 -3px 0 rgba(180,110,0,.3)}
 .cta svg{animation:bob 1.6s ease-in-out infinite}
+.quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;opacity:0;animation:qin .8s 3.4s forwards}
+.quick span{font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-right:2px}
+.quick a{font:700 13px var(--sans);color:#fff;text-decoration:none;padding:8px 14px;border-radius:99px;background:rgba(4,38,79,.55);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s,transform .2s}
+.quick a:hover,.quick a:focus-visible{background:rgba(255,209,102,.95);color:#04264f;transform:translateY(-2px)}
+@keyframes qin{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.quick{animation:none;opacity:1}}
 @keyframes bob{50%{transform:translateY(5px)}}
 #s1 .slot{height:clamp(300px,44vw,500px)}
 .ripple{position:absolute;left:50%;bottom:2%;width:76%;aspect-ratio:5/1;translate:-50% 0;border-radius:50%;border:2px solid rgba(255,255,255,.6);animation:rip 3.6s ease-out infinite;opacity:0}
@@ -321,6 +327,7 @@ body.locked{position:fixed;left:0;right:0;width:100%}
    <p class="role">Data Analyst · MSc Data Science &amp; Analytics · London</p>
    <p class="intro glass">Turning data into clear insights, reports and real-world solutions. Every project below says what the data showed, and what it could not show.</p>
    <a class="cta" href="#s2">Dive into my world <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v11M3 8.5l5 5 5-5"/></svg></a>
+   <nav class="quick" aria-label="Quick links"><span>Jump to</span><a href="#s3">Projects</a><a href="#s4">Dissertation</a><a href="#s7">Contact</a></nav>
   </div>
   <div class="slot" data-pose="surface"><i class="ripple"></i><i class="ripple"></i><i class="ripple"></i></div>
  </div>
