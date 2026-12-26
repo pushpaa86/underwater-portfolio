@@ -264,21 +264,21 @@ function shop(host,c){
     const upd=()=>{box.style.setProperty('--c',c.box[cur][2]);bt.innerHTML=`<b>${c.box[cur][0]}</b> box, ${c.box[cur][1]}. What is inside stays a surprise.`};
     c.box.forEach((x,i)=>{const b=mk('button',i?'':'on',x[0]+' · '+x[1]);b.type='button';b.onclick=()=>{[...tb.children].forEach(y=>y.classList.remove('on'));b.classList.add('on');cur=i;box.classList.remove('open');upd()};tb.append(b)});
     const op=mk('button','lbtn gold','Open the box');op.type='button';op.onclick=()=>{box.classList.toggle('open');op.textContent=box.classList.contains('open')?'Close the box':'Open the box'};tb.after(op);op.style.cssText='display:block;margin:6px auto 0';upd()}}},
- {t:'Prompts',sub:'ChatGPT helped with the prompts and the homepage reference images. The ideas stay hers.',draw:h=>h.append(flow(c.p))},
+ {t:'Prompts',sub:'ChatGPT helped with the prompts and the homepage reference images. The ideas are mine.',draw:h=>h.append(flow(c.p))},
  {t:'Code',sub:'Claude wrote the code from those ideas.',draw:h=>h.append(flow(c.k))},
  {t:'Live site',sub:c.live,draw:h=>{const a=mk('a','lbtn gold',`Visit ${c.host} ↗`);a.href=c.url;a.target='_blank';a.rel='noopener noreferrer';a.style.display='inline-block';h.append(a);if(c.extra)h.append(insight(c.extra));h.append(note('Developed as a project. No sales or traffic figures are claimed.'))}}
  ])}
 function flow(items){const f=mk('div','flow'),d=mk('div','ldet','Tap a card.');items.forEach((x,i)=>{const b=mk('button',i?'':'on',`<b>${esc(x[0])}</b>${esc(x[1])}`);b.type='button';b.onclick=()=>{[...f.children].forEach(y=>y.classList.remove('on'));b.classList.add('on');d.innerHTML=x[2]};f.append(b)});d.innerHTML=items[0][2];const w=mk('div');w.append(f,d);return w}
 
-labs.lucky=host=>shop(host,{idea:'Mystery gift boxes for kids, ladies and men, plus gifts. The product range and website structure are hers.',cn:'category',cats:[['Kids','A Lucky Scoop box for kids.'],['Ladies','A Lucky Scoop box for ladies.'],['Men','A Lucky Scoop box for men.'],['Gifts','Gift boxes and gift ideas.']],
+labs.lucky=host=>shop(host,{idea:'Mystery gift boxes for kids, ladies and men, plus gifts. The product range and website structure are mine.',cn:'category',cats:[['Kids','A Lucky Scoop box for kids.'],['Ladies','A Lucky Scoop box for ladies.'],['Men','A Lucky Scoop box for men.'],['Gifts','Gift boxes and gift ideas.']],
  box:[['Mini','£35','#ff9ec0'],['Medium','£60','#ffd166'],['Large','£85','#7fe3ff']],
  p:[['Prompts','Written with ChatGPT','ChatGPT helped write the prompts for the website.'],['References','Homepage images','ChatGPT helped create reference images for the homepage look.']],
- k:[['Homepage','Set up with Claude','Claude wrote the code for the homepage setup.'],['Structure','Her design','The structure and product range were chosen by her.']],
+ k:[['Homepage','Set up with Claude','Claude wrote the code for the homepage setup.'],['Structure','My design','The structure and product range were chosen by me.']],
  live:'The store runs on Shopify.',url:'https://paluckyscoop.co.uk/',host:'paluckyscoop.co.uk'});
-labs.nat=host=>shop(host,{idea:'Traditional Indian foods, delivering across India. The product range and website structure are hers.',cn:'product type',cats:[['Pickles','Traditional pickles.'],['Spices','Spices for everyday cooking.'],['Oils','Cooking oils.'],['Dals','Dals.'],['Ghee','Ghee.']],
+labs.nat=host=>shop(host,{idea:'Traditional Indian foods, delivering across India. The product range and website structure are mine.',cn:'product type',cats:[['Ghee','Homemade buffalo ghee.'],['Spices','Spice powders and masalas.'],['Leaf powders','Herbal and leaf powders such as moringa.'],['Oils','Cooking oils.'],['Pastes','Pastes and cooking ingredients.'],['Sweets','Sweets, snacks and laddoos.']],
  p:[['Prompts','Written with ChatGPT','ChatGPT helped write the prompts for the website.'],['References','Homepage images','ChatGPT helped create reference images for the homepage look.']],
- k:[['Homepage','Set up with Claude','Claude wrote the code for the homepage setup.'],['Chatbot','Built with Claude','Claude wrote the code for the chatbot.'],['Maddy','In development','Maddy is an animated shopping assistant, developed in an unpublished theme. It is not live yet.']],
- live:'The store runs on Shopify and delivers across India.',url:'https://panaturalsonline.com/',host:'panaturalsonline.com',extra:'<b>In development:</b> Maddy, an animated shopping assistant. Not live yet.'});
+ k:[['Homepage','Set up with Claude','Claude wrote the code for the homepage setup.'],['Chatbot','Built with Claude','Claude wrote the code for the chatbot.'],['Maddy','Live on the store','Maddy is an animated shopping assistant. She chats, shows product cards with size pickers, answers delivery questions honestly and carries items to the cart.']],
+ live:'The store runs on Shopify and delivers across India.',url:'https://panaturalsonline.com/',host:'panaturalsonline.com',extra:'<b>Live now:</b> Maddy, an animated shopping assistant, chats with customers and carries items to the cart.'});
 
 /* ---------- hook into the detail view ---------- */
 const body=document.getElementById('dbody');if(!body)return;
